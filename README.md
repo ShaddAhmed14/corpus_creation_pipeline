@@ -45,6 +45,16 @@ python train_test_split/main.py
 
 The script targets a 75/25 split by speaker within each corpus, keeps ZHUBO in training, groups paired SAGA and SAGAplus speakers together, and treats `Move` as `NoGesture`. It writes `csv/metadata_detailed.csv`, `csv/metadata_summary.csv`, plots in `plots/`, and copies matching files into `train/<label>/` and `test/<label>/` under the chosen split directory.
 
+### Compare with an older split
+
+`train_test_split/compare_splits.py` checks that a regenerated split directory matches an older one. It does not open the data files or check their content (poses). It compares subfolder names, file counts, file names and extensions, lists files that moved between folders (for example from `train/` to `test/`), prints a per-folder count table, and compares `csv/metadata_detailed.csv` file by file and speaker by speaker. It uses only the standard library. Run it from the project root:
+
+```powershell
+python train_test_split/compare_splits.py OLD_SPLIT_DIR NEW_SPLIT_DIR
+```
+
+Add `--check-sizes` to also flag files whose size on disk differs, `--skip-csv` to skip the CSV comparison, or `--max-show N` to change how many names are printed per list. The script exits with code 0 when the splits match and 1 otherwise.
+
 ### List test speakers
 
 `train_test_split/fetch_test_speakers.py` collects the unique speaker identifiers present in test `.npz` files. Set `INPUT_FOLDER_CLIPS` in the script to the test directory containing one subdirectory per metalabel, such as `test/Gesture/` and `test/NoGesture/`. Install its additional dependency with `python -m pip install python-dotenv`, then run it from the project root:
